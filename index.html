@@ -510,7 +510,7 @@
         }
       ],
       night_start: "23:00",
-      night_end: "07:00",
+      night_end: "08:00",
       night_surcharge: 100,
       baby_seat_price: 200,
       max_baby_seats: 2
@@ -2061,7 +2061,7 @@
 
       // 2. 判斷夜間時段加價
       const nightStart = transferConfig.night_start || "23:00";
-      const nightEnd = transferConfig.night_end || "07:00";
+      const nightEnd = transferConfig.night_end || "08:00";
       const nightRate = Number(transferConfig.night_surcharge) || 100;
       const nightSurcharge = isNightTime(timeVal, nightStart, nightEnd) ? nightRate : 0;
 
@@ -2552,7 +2552,7 @@ ${confirmationLetter}`;
         ["vehicle", "sedan", "1–2 人座（一般轎車／休旅）", "1-2 Pax (Sedan / SUV)", "1〜2名乗り（セダン／SUV）", "1300", "2027-01-01", "1400", "", "", "", ""],
         ["vehicle", "van", "4–6 人座（商務九人座）", "4-6 Pax (Business Van)", "4〜6名乗り（ビジネスワゴン）", "1600", "2027-01-01", "1600", "", "", "", ""],
         ["season", "cny_2027", "春節期間加成", "Lunar New Year Surcharge", "春節期間割増", "500", "", "", "", "", "2027-02-05", "2027-02-10"],
-        ["night", "night_fee", "夜間時段加成", "Night Surcharge", "深夜早朝割増", "100", "", "", "23:00", "07:00", "", ""],
+        ["night", "night_fee", "夜間時段加成", "Night Surcharge", "深夜早朝割増", "100", "", "", "23:00", "08:00", "", ""],
         ["baby_seat", "seat_fee", "嬰兒座椅（單張）", "Baby Seat (Per Seat)", "チャイルドシート（1台）", "200", "", "", "", "", "", ""]
       ];
       const csvLines = [

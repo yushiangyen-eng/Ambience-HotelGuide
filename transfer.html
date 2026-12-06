@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X8RJBK99N5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-X8RJBK99N5');
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>喜瑞飯店 Ambience Hotel｜桃園機場專屬接送機預約 Airport Transfer</title>
@@ -670,6 +678,17 @@ ${confirmationLetter}`;
         });
         const result = await response.json();
         if (response.ok && (result.success === "true" || result.success === true)) {
+          // GA4 事件追蹤：成功送出接送機預約
+          if (typeof gtag === "function") {
+            const fareInfo = calculateTransferFare();
+            gtag("event", "transfer_booking_submit", {
+              service_type: document.getElementById("tf_type").value.includes("送機") ? "dropoff" : "pickup",
+              language: currentLang,
+              currency: "TWD",
+              value: fareInfo.total
+            });
+          }
+
           document.getElementById("tf_confirmation_preview").textContent = confirmationLetter;
           document.getElementById("transferForm").classList.add("hidden");
           document.getElementById("tf_success_box").classList.remove("hidden");
